@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SubventionPro — Montage de dossiers de subventions sport-santé & parcours de soins</title>
+<meta name="description" content="Expert en montage de dossiers de subventions pour associations sport-santé, médical et parcours de soins. Recherche de financements, rédaction, dépôt et suivi auprès des bailleurs ARS, DRJSCS, CPAM.">
+<meta name="keywords" content="subvention association, dossier ARS, DRJSCS, sport santé, parcours de soins, financement public association">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ===================== RESET & TOKENS ===================== */
+:root{
+  --blue-900:#1E3A8A;
+  --blue-700:#1D4ED8;
+  --blue-600:#2563EB;
+  --blue-100:#DBEAFE;
+  --blue-50:#EFF6FF;
+  --green-600:#10B981;
+  --green-700:#0D9B6C;
+  --green-50:#ECFDF5;
+  --ink-900:#0F172A;
+  --ink-700:#334155;
+  --ink-500:#64748B;
+  --ink-300:#CBD5E1;
+  --surface-0:#FFFFFF;
+  --surface-1:#F8FAFC;
+  --surface-2:#F1F5F9;
+  --border:#E2E8F0;
+  --radius-sm:8px;
+  --radius-md:14px;
+  --radius-lg:22px;
+  --shadow-sm:0 1px 2px rgba(15,23,42,0.06);
+  --shadow-md:0 8px 24px -8px rgba(15,23,42,0.12);
+  --shadow-lg:0 24px 48px -16px rgba(30,58,138,0.18);
+  --maxw:1180px;
+  --font-display:'Poppins', sans-serif;
+  --font-body:'Inter', sans-serif;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:var(--font-body);
+  color:var(--ink-900);
+  background:var(--surface-0);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block;}
+a{color:inherit;text-decoration:none;}
+ul{list-style:none;}
+button{font-family:inherit;cursor:pointer;border:none;background:none;}
+h1,h2,h3,h4{font-family:var(--font-display);line-height:1.2;letter-spacing:-0.01em;color:var(--ink-900);}
+
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px;}
+section{position:relative;}
+
+:focus-visible{
+  outline:3px solid var(--blue-600);
+  outline-offset:3px;
+  border-radius:4px;
+}
+
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important;}
+}
+
+/* ===================== UTILITAIRES ===================== */
+.eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-size:13px;
+  font-weight:600;
+  letter-spacing:0.04em;
+  text-transform:uppercase;
+  color:var(--blue-700);
+  background:var(--blue-50);
+  padding:6px 14px;
+  border-radius:99px;
+  margin-bottom:18px;
+}
+.eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--green-600);}
+
+.section-head{
+  max-width:640px;
+  margin:0 auto 56px;
+  text-align:center;
+}
+.section-head h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:14px;}
+.section-head p{color:var(--ink-500);font-size:17px;}
+
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  font-weight:600;
+  font-size:15px;
+  padding:14px 26px;
+  border-radius:11px;
+  transition:transform .18s ease, box-shadow .18s ease, background .18s ease;
+  white-space:nowrap;
+}
+.btn-primary{
+  background:var(--green-600);
+  color:#fff;
+  box-shadow:0 1px 0 rgba(0,0,0,0.04), 0 8px 20px -6px rgba(16,185,129,0.45);
+}
+.btn-primary:hover{background:var(--green-700);transform:translateY(-1px);}
+.btn-secondary{
+  background:var(--surface-0);
+  color:var(--blue-700);
+  border:1.5px solid var(--border);
+}
+.btn-secondary:hover{border-color:var(--blue-600);background:var(--blue-50);}
+.btn-ghost{
+  color:var(--ink-700);
+  font-weight:500;
+}
+.btn-ghost:hover{color:var(--blue-700);}
+
+.reveal{
+  opacity:0;
+  transform:translateY(18px);
+  transition:opacity .6s ease, transform .6s ease;
+}
+.reveal.is-visible{opacity:1;transform:translateY(0);}
+
+/* ===================== HEADER ===================== */
+header{
+  position:sticky;
+  top:0;
+  z-index:50;
+  background:rgba(255,255,255,0.85);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--border);
+}
+.nav{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:18px 24px;
+  max-width:var(--maxw);
+  margin:0 auto;
+}
+.logo{
+  font-family:var(--font-display);
+  font-weight:700;
+  font-size:21px;
+  color:var(--ink-900);
+  display:flex;
+  align-items:center;
+  gap:9px;
+}
+.logo-mark{
+  width:30px;height:30px;
+  border-radius:8px;
+  background:linear-gradient(145deg, var(--blue-600), var(--blue-900));
+  display:flex;align-items:center;justify-content:center;
+  color:#fff;
+  flex-shrink:0;
+}
+.logo-mark svg{width:16px;height:16px;}
+.nav-links{
+  display:flex;
+  align-items:center;
+  gap:36px;
+}
+.nav-links a{font-size:15px;font-weight:500;color:var(--ink-700);transition:color .15s;}
+.nav-links a:hover{color:var(--blue-700);}
+.nav-cta{display:flex;align-items:center;gap:18px;}
+.nav-toggle{display:none;width:38px;height:38px;align-items:center;justify-content:center;border-radius:8px;}
+.nav-toggle svg{width:22px;height:22px;}
+
+@media (max-width:880px){
+  .nav-links{
+    position:absolute;
+    top:100%;left:0;right:0;
+    background:var(--surface-0);
+    flex-direction:column;
+    align-items:flex-start;
+    gap:0;
+    border-bottom:1px solid var(--border);
+    max-height:0;
+    overflow:hidden;
+    transition:max-height .3s ease;
+  }
+  .nav-links.open{max-height:300px;}
+  .nav-links a{width:100%;padding:14px 24px;border-top:1px solid var(--border);}
+  .nav-toggle{display:flex;}
+  .nav-cta .btn-primary{display:none;}
+}
+
+/* ===================== HERO ===================== */
+.hero{
+  padding:88px 0 70px;
+  background:
+    radial-gradient(900px 480px at 85% -10%, var(--blue-50) 0%, transparent 60%),
+    var(--surface-0);
+  overflow:hidden;
+}
+.hero-grid{
+  display:grid;
+  grid-template-columns:1.05fr 0.95fr;
+  gap:56px;
+  align-items:center;
+}
+.hero h1{
+  font-size:clamp(34px,4.6vw,54px);
+  font-weight:700;
+  margin-bottom:20px;
+}
+.hero h1 .accent{color:var(--blue-700);}
+.hero .lede{
+  font-size:18px;
+  color:var(--ink-700);
+  font-weight:500;
+  margin-bottom:12px;
+}
+.hero .desc{
+  font-size:16px;
+  color:var(--ink-500);
+  max-width:480px;
+  margin-bottom:32px;
+}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:36px;}
+.hero-trust{
+  display:flex;
+  gap:28px;
+  flex-wrap:wrap;
+}
+.hero-trust div{display:flex;flex-direction:column;}
+.hero-trust strong{font-family:var(--font-display);font-size:22px;color:var(--blue-900);}
+.hero-trust span{font-size:13px;color:var(--ink-500);}
+
+/* Visuel hero : dossier stylisé */
+.hero-visual{
+  position:relative;
+  display:flex;
+  justify-content:center;
+}
+.doc-card{
+  position:relative;
+  width:100%;
+  max-width:380px;
+  background:var(--surface-0);
+  border-radius:var(--radius-lg);
+  box-shadow:var(--shadow-lg);
+  padding:28px 26px;
+  border:1px solid var(--border);
+  transform:rotate(-1.2deg);
+}
+.doc-card-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  margin-bottom:18px;
+  padding-bottom:16px;
+  border-bottom:1px solid var(--border);
+}
+.doc-card-head .tag{
+  font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+  background:var(--green-50);color:var(--green-700);
+  padding:4px 10px;border-radius:99px;
+}
+.doc-card-head .ref{font-size:12px;color:var(--ink-500);margin-top:6px;}
+.doc-line{
+  display:flex;align-items:center;gap:12px;
+  padding:11px 0;
+  border-bottom:1px solid var(--surface-2);
+}
+.doc-line:last-child{border-bottom:none;}
+.doc-check{
+  width:22px;height:22px;border-radius:50%;
+  background:var(--green-600);
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+  opacity:0;
+  transform:scale(0.4);
+  transition:opacity .35s ease, transform .35s cubic-bezier(.34,1.56,.64,1);
+}
+.doc-check.checked{opacity:1;transform:scale(1);}
+.doc-check svg{width:12px;height:12px;stroke:#fff;}
+.doc-line-text{flex:1;}
+.doc-line-text .t{font-size:13.5px;font-weight:600;color:var(--ink-900);}
+.doc-line-text .s{font-size:12px;color:var(--ink-500);}
+.doc-card-foot{
+  margin-top:18px;
+  padding-top:16px;
+  border-top:1px solid var(--border);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.doc-card-foot .amount{font-family:var(--font-display);font-weight:700;color:var(--blue-900);font-size:18px;}
+.doc-card-foot .label{font-size:12px;color:var(--ink-500);}
+.float-badge{
+  position:absolute;
+  background:var(--surface-0);
+  border:1px solid var(--border);
+  border-radius:12px;
+  box-shadow:var(--shadow-md);
+  padding:10px 14px;
+  display:flex;align-items:center;gap:8px;
+  font-size:13px;font-weight:600;
+}
+.float-badge.b1{top:-14px;left:-26px;transform:rotate(2deg);}
+.float-badge.b2{bottom:18px;right:-22px;transform:rotate(-3deg);}
+.float-badge .ico{width:26px;height:26px;border-radius:50%;background:var(--blue-50);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.float-badge .ico svg{width:14px;height:14px;stroke:var(--blue-700);}
+
+@media (max-width:900px){
+  .hero-grid{grid-template-columns:1fr;}
+  .hero-visual{margin-top:20px;}
+  .float-badge{display:none;}
+}
+
+/* ===================== PROBLÉMATIQUE ===================== */
+.problems{padding:84px 0;background:var(--surface-1);}
+.problem-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+.problem-card{
+  background:var(--surface-0);
+  border:1px solid var(--border);
+  border-radius:var(--radius-md);
+  padding:30px 26px;
+}
+.problem-card .num{
+  font-family:var(--font-display);
+  font-size:13px;
+  font-weight:700;
+  color:var(--blue-600);
+  margin-bottom:14px;
+}
+.problem-card p{font-size:16.5px;font-weight:600;color:var(--ink-900);}
+@media (max-width:900px){.problem-grid{grid-template-columns:1fr;}}
+
+/* ===================== SERVICES ===================== */
+.services{padding:96px 0;}
+.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;}
+.service-card{
+  padding:36px 30px;
+  border-radius:var(--radius-md);
+  border:1px solid var(--border);
+  transition:box-shadow .2s ease, transform .2s ease, border-color .2s ease;
+}
+.service-card:hover{box-shadow:var(--shadow-md);transform:translateY(-3px);border-color:var(--blue-100);}
+.service-icon{
+  width:52px;height:52px;
+  border-radius:13px;
+  background:var(--blue-50);
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:20px;
+}
+.service-icon svg{width:24px;height:24px;stroke:var(--blue-700);}
+.service-card h3{font-size:19px;margin-bottom:10px;}
+.service-card p{color:var(--ink-500);font-size:15px;}
+@media (max-width:900px){.service-grid{grid-template-columns:1fr;}}
+
+/* ===================== SPÉCIALISATION ===================== */
+.specialty{
+  padding:90px 0;
+  background:linear-gradient(160deg, var(--blue-900) 0%, var(--blue-700) 100%);
+  color:#fff;
+}
+.specialty-grid{display:grid;grid-template-columns:0.85fr 1.15fr;gap:56px;align-items:center;}
+.specialty h2{color:#fff;font-size:clamp(26px,3.2vw,36px);margin-bottom:14px;}
+.specialty .sub{color:var(--blue-100);font-size:16.5px;max-width:420px;}
+.specialty-list{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.specialty-item{
+  display:flex;align-items:center;gap:12px;
+  background:rgba(255,255,255,0.07);
+  border:1px solid rgba(255,255,255,0.14);
+  border-radius:12px;
+  padding:14px 16px;
+  font-size:14.5px;
+  font-weight:500;
+}
+.specialty-item .check{
+  width:22px;height:22px;border-radius:50%;
+  background:var(--green-600);
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+}
+.specialty-item .check svg{width:12px;height:12px;stroke:#fff;}
+@media (max-width:900px){
+  .specialty-grid{grid-template-columns:1fr;}
+  .specialty-list{grid-template-columns:1fr;}
+}
+
+/* ===================== TARIFS ===================== */
+.pricing{padding:96px 0;background:var(--surface-1);}
+.pricing-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:22px;
+  align-items:start;
+}
+.price-card{
+  background:var(--surface-0);
+  border:1.5px solid var(--border);
+  border-radius:var(--radius-lg);
+  padding:34px 28px;
+  display:flex;
+  flex-direction:column;
+  height:100%;
+}
+.price-card.featured{
+  border-color:var(--green-600);
+  box-shadow:0 20px 44px -18px rgba(16,185,129,0.35);
+  transform:translateY(-12px);
+  position:relative;
+}
+.featured-tag{
+  position:absolute;
+  top:-13px;left:50%;
+  transform:translateX(-50%);
+  background:var(--green-600);
+  color:#fff;
+  font-size:12px;font-weight:700;
+  letter-spacing:.03em;
+  text-transform:uppercase;
+  padding:6px 16px;
+  border-radius:99px;
+  white-space:nowrap;
+}
+.price-card .range{font-size:13px;font-weight:600;color:var(--blue-700);text-transform:uppercase;letter-spacing:.03em;margin-bottom:8px;}
+.price-card h3{font-size:21px;margin-bottom:18px;}
+.price-card .price{
+  display:flex;align-items:baseline;gap:6px;
+  margin-bottom:4px;
+}
+.price-card .price .fixed{font-family:var(--font-display);font-size:30px;font-weight:700;color:var(--ink-900);}
+.price-card .price .plus{font-size:16px;color:var(--ink-500);font-weight:500;}
+.price-card .cap{font-size:12.5px;color:var(--ink-500);margin-bottom:24px;}
+.price-card ul{display:flex;flex-direction:column;gap:11px;margin-bottom:28px;flex:1;}
+.price-card li{display:flex;align-items:flex-start;gap:9px;font-size:14.5px;color:var(--ink-700);}
+.price-card li svg{width:16px;height:16px;stroke:var(--green-600);flex-shrink:0;margin-top:2px;}
+.price-card .btn{width:100%;}
+.pricing-note{
+  text-align:center;
+  font-size:13.5px;
+  color:var(--ink-500);
+  margin-top:44px;
+  max-width:520px;
+  margin-left:auto;margin-right:auto;
+}
+@media (max-width:900px){
+  .pricing-grid{grid-template-columns:1fr;}
+  .price-card.featured{transform:none;order:-1;}
+}
+
+/* ===================== PROCESSUS ===================== */
+.process{padding:96px 0;}
+.timeline{
+  position:relative;
+  max-width:760px;
+  margin:0 auto;
+}
+.timeline::before{
+  content:'';
+  position:absolute;
+  left:23px;top:6px;bottom:6px;
+  width:2px;
+  background:var(--border);
+}
+.tl-step{
+  position:relative;
+  display:flex;
+  gap:24px;
+  padding-bottom:40px;
+}
+.tl-step:last-child{padding-bottom:0;}
+.tl-marker{
+  width:48px;height:48px;
+  border-radius:50%;
+  background:var(--surface-0);
+  border:2px solid var(--blue-600);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-display);font-weight:700;color:var(--blue-700);
+  flex-shrink:0;
+  z-index:1;
+  font-size:15px;
+}
+.tl-content{padding-top:4px;}
+.tl-content h3{font-size:18px;margin-bottom:6px;}
+.tl-content p{color:var(--ink-500);font-size:15px;}
+
+/* ===================== AVANTAGES ===================== */
+.advantages{padding:96px 0;background:var(--surface-1);}
+.adv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+.adv-card{
+  background:var(--surface-0);
+  border:1px solid var(--border);
+  border-radius:var(--radius-md);
+  padding:28px 24px;
+  display:flex;
+  gap:16px;
+  align-items:flex-start;
+}
+.adv-icon{
+  width:42px;height:42px;border-radius:11px;
+  background:var(--green-50);
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+}
+.adv-icon svg{width:20px;height:20px;stroke:var(--green-700);}
+.adv-card h3{font-size:16px;margin-bottom:5px;}
+.adv-card p{font-size:14px;color:var(--ink-500);}
+@media (max-width:900px){.adv-grid{grid-template-columns:1fr;}}
+
+/* ===================== TÉMOIGNAGES ===================== */
+.testimonials{padding:96px 0;}
+.test-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+.test-card{
+  background:var(--surface-1);
+  border:1px solid var(--border);
+  border-radius:var(--radius-md);
+  padding:30px 26px;
+  display:flex;
+  flex-direction:column;
+}
+.test-stars{color:var(--green-600);font-size:14px;margin-bottom:14px;letter-spacing:2px;}
+.test-card blockquote{font-size:15px;color:var(--ink-700);flex:1;margin-bottom:20px;}
+.test-author{display:flex;align-items:center;gap:12px;}
+.test-avatar{
+  width:42px;height:42px;border-radius:50%;
+  background:var(--blue-100);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-display);font-weight:700;color:var(--blue-700);
+  font-size:15px;flex-shrink:0;
+}
+.test-author .name{font-size:14px;font-weight:700;}
+.test-author .role{font-size:12.5px;color:var(--ink-500);}
+@media (max-width:900px){.test-grid{grid-template-columns:1fr;}}
+
+/* ===================== FAQ ===================== */
+.faq{padding:96px 0;background:var(--surface-1);}
+.faq-list{max-width:740px;margin:0 auto;display:flex;flex-direction:column;gap:12px;}
+.faq-item{
+  background:var(--surface-0);
+  border:1px solid var(--border);
+  border-radius:var(--radius-md);
+  overflow:hidden;
+}
+.faq-q{
+  width:100%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  padding:20px 24px;
+  text-align:left;
+  font-size:16px;
+  font-weight:600;
+}
+.faq-q .chev{
+  width:20px;height:20px;
+  flex-shrink:0;
+  transition:transform .25s ease;
+  stroke:var(--ink-500);
+}
+.faq-item.open .faq-q .chev{transform:rotate(180deg);stroke:var(--blue-700);}
+.faq-a{
+  max-height:0;
+  overflow:hidden;
+  transition:max-height .3s ease;
+}
+.faq-a-inner{padding:0 24px 20px;color:var(--ink-500);font-size:15px;}
+.faq-item.open .faq-a{max-height:240px;}
+
+/* ===================== CTA FINAL ===================== */
+.final-cta{
+  padding:90px 0;
+  background:linear-gradient(160deg, var(--blue-900), var(--blue-700));
+  color:#fff;
+}
+.fc-grid{display:grid;grid-template-columns:1fr 0.95fr;gap:56px;align-items:center;}
+.final-cta h2{color:#fff;font-size:clamp(26px,3.4vw,38px);margin-bottom:12px;}
+.final-cta p{color:var(--blue-100);font-size:16.5px;max-width:420px;}
+.fc-form{
+  background:var(--surface-0);
+  border-radius:var(--radius-lg);
+  padding:30px;
+  box-shadow:var(--shadow-lg);
+}
+.fc-form .row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;}
+.field{display:flex;flex-direction:column;gap:6px;}
+.field.full{grid-column:1/-1;}
+.field label{font-size:13px;font-weight:600;color:var(--ink-700);}
+.field input,.field select{
+  font-family:inherit;
+  font-size:14.5px;
+  padding:12px 14px;
+  border:1.5px solid var(--border);
+  border-radius:9px;
+  color:var(--ink-900);
+  background:var(--surface-0);
+  transition:border-color .15s;
+}
+.field input:focus,.field select:focus{border-color:var(--blue-600);outline:none;}
+.fc-form .btn{width:100%;margin-top:6px;}
+@media (max-width:900px){
+  .fc-grid{grid-template-columns:1fr;}
+  .fc-form .row{grid-template-columns:1fr;}
+}
+
+/* ===================== FOOTER ===================== */
+footer{background:var(--ink-900);color:var(--ink-300);padding:60px 0 28px;}
+.footer-grid{
+  display:grid;
+  grid-template-columns:1.4fr 1fr 1fr 1fr;
+  gap:40px;
+  padding-bottom:40px;
+  border-bottom:1px solid rgba(255,255,255,0.1);
+}
+.footer-grid .logo{color:#fff;margin-bottom:14px;}
+.footer-grid p{font-size:14px;color:var(--ink-300);max-width:280px;}
+.footer-col h4{font-family:var(--font-body);font-size:14px;font-weight:700;color:#fff;margin-bottom:16px;}
+.footer-col ul{display:flex;flex-direction:column;gap:11px;}
+.footer-col a{font-size:14px;color:var(--ink-300);transition:color .15s;}
+.footer-col a:hover{color:#fff;}
+.footer-bottom{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding-top:24px;
+  flex-wrap:wrap;
+  gap:16px;
+  font-size:13px;
+}
+.socials{display:flex;gap:12px;}
+.socials a{
+  width:36px;height:36px;border-radius:50%;
+  background:rgba(255,255,255,0.08);
+  display:flex;align-items:center;justify-content:center;
+}
+.socials a svg{width:16px;height:16px;stroke:#fff;}
+.socials a:hover{background:var(--blue-700);}
+@media (max-width:900px){
+  .footer-grid{grid-template-columns:1fr 1fr;}
+}
+@media (max-width:560px){
+  .footer-grid{grid-template-columns:1fr;}
+}
+
+/* ===================== RESPONSIVE GLOBAL ===================== */
+@media (max-width:560px){
+  .hero{padding:48px 0 50px;}
+  .problems,.services,.specialty,.pricing,.process,.advantages,.testimonials,.faq,.final-cta{padding:60px 0;}
+  .section-head{margin-bottom:40px;}
+}
+</style>
+</head>
+<body>
+
+<!-- ===================== HEADER ===================== -->
+<header>
+  <nav class="nav">
+    <a href="#" class="logo">
+      <span class="logo-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>
+      </span>
+      SubventionPro
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#tarifs">Tarifs</a></li>
+      <li><a href="#processus">Processus</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="#contact" class="btn btn-primary">Démarrer un projet</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="navLinks">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<main>
+
+  <!-- ===================== HERO ===================== -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>Spécialiste sport-santé & parcours de soins</span>
+        <h1>Sécurisez vos <span class="accent">financements publics</span> et privés</h1>
+        <p class="lede">Expert en montage de dossiers de subventions pour associations sport-santé, médical et parcours de soins.</p>
+        <p class="desc">Nous transformons vos projets en dossiers solides qui convainquent les bailleurs de fonds.</p>
+        <div class="hero-ctas">
+          <a href="#contact" class="btn btn-primary">
+            Obtenir un audit gratuit
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+          <a href="#tarifs" class="btn btn-secondary">Voir nos tarifs</a>
+        </div>
+        <div class="hero-trust">
+          <div><strong>70%</strong><span>de dossiers acceptés</span></div>
+          <div><strong>15-30j</strong><span>délai de montage</span></div>
+          <div><strong>0€</strong><span>si refus du bailleur*</span></div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="float-badge b1" aria-hidden="true">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg></span>
+          Dossier validé
+        </div>
+        <div class="doc-card">
+          <div class="doc-card-head">
+            <div>
+              <div class="tag">Appel à projets</div>
+              <div class="ref">Réf. ARS-IDF-2026-0148</div>
+            </div>
+          </div>
+          <div class="doc-line">
+            <span class="doc-check" data-check="1"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+            <div class="doc-line-text"><div class="t">Diagnostic territorial</div><div class="s">Données INSEE & ROR intégrées</div></div>
+          </div>
+          <div class="doc-line">
+            <span class="doc-check" data-check="2"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+            <div class="doc-line-text"><div class="t">Budget prévisionnel</div><div class="s">Conforme aux attentes ARS</div></div>
+          </div>
+          <div class="doc-line">
+            <span class="doc-check" data-check="3"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+            <div class="doc-line-text"><div class="t">Indicateurs d'impact</div><div class="s">Mesurables et chiffrés</div></div>
+          </div>
+          <div class="doc-card-foot">
+            <div><div class="label">Montant demandé</div><div class="amount">32 400 €</div></div>
+            <div class="label" style="text-align:right;">Statut<br><strong style="color:var(--green-700)">Déposé</strong></div>
+          </div>
+        </div>
+        <div class="float-badge b2" aria-hidden="true">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg></span>
+          ETP · APA · MAP
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PROBLÉMATIQUE ===================== -->
+  <section class="problems">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>Ces situations vous parlent ?</h2>
+        <p>Les associations sport-santé jonglent entre mission de terrain et complexité administrative.</p>
+      </div>
+      <div class="problem-grid">
+        <div class="problem-card reveal">
+          <div class="num">01</div>
+          <p>Vous manquez de temps pour répondre aux appels à projets ?</p>
+        </div>
+        <div class="problem-card reveal">
+          <div class="num">02</div>
+          <p>Vos dossiers sont souvent refusés ou incomplets ?</p>
+        </div>
+        <div class="problem-card reveal">
+          <div class="num">03</div>
+          <p>Vous ne connaissez pas les attentes spécifiques des bailleurs ARS, DRJSCS, CPAM ?</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SERVICES ===================== -->
+  <section class="services" id="services">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>Un accompagnement de bout en bout</h2>
+        <p>Trois piliers pour passer du projet associatif au dossier financé.</p>
+      </div>
+      <div class="service-grid">
+        <div class="service-card reveal">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </div>
+          <h3>Recherche de financements</h3>
+          <p>Veille active et identification des appels à projets publics (ARS, DRJSCS, CPAM, Région) et privés (Fondations) adaptés à votre structure.</p>
+        </div>
+        <div class="service-card reveal">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="15" y2="17"/></svg>
+          </div>
+          <h3>Montage du dossier</h3>
+          <p>Rédaction complète du dossier : diagnostic territorial, présentation du projet, budget prévisionnel, indicateurs d'impact, partenariats.</p>
+        </div>
+        <div class="service-card reveal">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          </div>
+          <h3>Soumission et suivi</h3>
+          <p>Dépôt du dossier, relances auprès des bailleurs, réponse aux questions complémentaires, négociation du montant.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SPÉCIALISATION ===================== -->
+  <section class="specialty">
+    <div class="wrap specialty-grid">
+      <div class="reveal">
+        <span class="eyebrow" style="background:rgba(255,255,255,0.12);color:#fff;">
+          <span class="dot"></span>Notre terrain
+        </span>
+        <h2>Une expertise sectorielle reconnue</h2>
+        <p class="sub">Nous maîtrisons les codes du sport-santé et du parcours de soins, et le langage attendu par chaque évaluateur.</p>
+      </div>
+      <div class="specialty-list">
+        <div class="specialty-item reveal"><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Éducation Thérapeutique du Patient (ETP)</div>
+        <div class="specialty-item reveal"><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Activité Physique Adaptée (APA)</div>
+        <div class="specialty-item reveal"><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Prescription Médicale d'Activité Physique (MAP)</div>
+        <div class="specialty-item reveal"><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Maisons Sport Santé</div>
+        <div class="specialty-item reveal"><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Parcours de soins coordonnés</div>
+        <div class="specialty-item reveal"><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Prévention et santé publique</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TARIFS ===================== -->
+  <section class="pricing" id="tarifs">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>Des tarifs clairs, sans surprise</h2>
+        <p>Un forfait fixe pour le montage, et un success fee uniquement si la subvention est obtenue.</p>
+      </div>
+      <div class="pricing-grid">
+
+        <div class="price-card reveal">
+          <div class="range">Subvention &lt; 10 000 €</div>
+          <h3>Petit projet</h3>
+          <div class="price"><span class="fixed">150€</span><span class="plus">+ 5%</span></div>
+          <div class="cap">Plafonné à 500€ de success fee</div>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Process standardisé</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>1 bailleur ciblé</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Livraison sous 15 jours</li>
+          </ul>
+          <a href="#contact" class="btn btn-secondary">Commencer</a>
+        </div>
+
+        <div class="price-card featured reveal">
+          <span class="featured-tag">Recommandé</span>
+          <div class="range">Subvention 10 000€ – 50 000€</div>
+          <h3>Projet moyen</h3>
+          <div class="price"><span class="fixed">300€</span><span class="plus">+ 4%</span></div>
+          <div class="cap">Plafonné à 1 500€ de success fee</div>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Process semi-customisé</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Jusqu'à 3 bailleurs ciblés</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Suivi post-soumission inclus</li>
+          </ul>
+          <a href="#contact" class="btn btn-primary">Commencer</a>
+        </div>
+
+        <div class="price-card reveal">
+          <div class="range">Subvention &gt; 50 000€</div>
+          <h3>Gros projet</h3>
+          <div class="price"><span class="fixed">500€</span><span class="plus">+ 3%</span></div>
+          <div class="cap">Plafonné à 2 500€ de success fee</div>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Process entièrement customisé</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Stratégie multi-bailleurs</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Accompagnement négociation</li>
+          </ul>
+          <a href="#contact" class="btn btn-secondary">Commencer</a>
+        </div>
+
+      </div>
+      <p class="pricing-note reveal">*Frais de dossier non remboursables. Success fee payable uniquement si la subvention est obtenue.</p>
+    </div>
+  </section>
+
+  <!-- ===================== PROCESSUS ===================== -->
+  <section class="process" id="processus">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>Notre processus en 6 étapes</h2>
+        <p>Un déroulé structuré, du premier échange jusqu'à la décision du bailleur.</p>
+      </div>
+      <div class="timeline">
+        <div class="tl-step reveal">
+          <div class="tl-marker">1</div>
+          <div class="tl-content">
+            <h3>Audit gratuit (30 min)</h3>
+            <p>Analyse de votre projet et de son éligibilité aux dispositifs existants.</p>
+          </div>
+        </div>
+        <div class="tl-step reveal">
+          <div class="tl-marker">2</div>
+          <div class="tl-content">
+            <h3>Sourcing des financements</h3>
+            <p>Identification des appels à projets pertinents pour votre structure.</p>
+          </div>
+        </div>
+        <div class="tl-step reveal">
+          <div class="tl-marker">3</div>
+          <div class="tl-content">
+            <h3>Collecte des données</h3>
+            <p>Formulaire guidé pour récupérer toutes les informations nécessaires.</p>
+          </div>
+        </div>
+        <div class="tl-step reveal">
+          <div class="tl-marker">4</div>
+          <div class="tl-content">
+            <h3>Rédaction du dossier</h3>
+            <p>Montage complet du dossier avec notre expertise sectorielle.</p>
+          </div>
+        </div>
+        <div class="tl-step reveal">
+          <div class="tl-marker">5</div>
+          <div class="tl-content">
+            <h3>Contrôle qualité</h3>
+            <p>Validation finale et ajustements avant dépôt.</p>
+          </div>
+        </div>
+        <div class="tl-step reveal">
+          <div class="tl-marker">6</div>
+          <div class="tl-content">
+            <h3>Soumission et suivi</h3>
+            <p>Dépôt du dossier et relances jusqu'à la décision du bailleur.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== AVANTAGES ===================== -->
+  <section class="advantages">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>Pourquoi nous faire confiance</h2>
+        <p>Une approche transparente, pensée pour les contraintes du secteur associatif.</p>
+      </div>
+      <div class="adv-grid">
+        <div class="adv-card reveal">
+          <div class="adv-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></div>
+          <div><h3>Expertise sectorielle</h3><p>Nous parlons le langage des évaluateurs ARS et DRJSCS.</p></div>
+        </div>
+        <div class="adv-card reveal">
+          <div class="adv-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg></div>
+          <div><h3>Taux de succès élevé</h3><p>70% de nos dossiers obtiennent une subvention.</p></div>
+        </div>
+        <div class="adv-card reveal">
+          <div class="adv-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg></div>
+          <div><h3>Gain de temps</h3><p>Concentrez-vous sur votre mission, on s'occupe du reste.</p></div>
+        </div>
+        <div class="adv-card reveal">
+          <div class="adv-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+          <div><h3>Transparence totale</h3><p>Pas de frais cachés, vous savez exactement ce que vous payez.</p></div>
+        </div>
+        <div class="adv-card reveal">
+          <div class="adv-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><circle cx="17" cy="7" r="3"/><path d="M21 21v-2a3.7 3.7 0 0 0-2.5-3.5"/></svg></div>
+          <div><h3>Réseau de bailleurs</h3><p>Nous connaissons les attentes spécifiques de chaque institution.</p></div>
+        </div>
+        <div class="adv-card reveal">
+          <div class="adv-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 6 6 .9-4.5 4.3 1.1 6.3L12 16.9l-5.6 2.6 1.1-6.3L3 8.9 9 8z"/></svg></div>
+          <div><h3>Accompagnement sur mesure</h3><p>Chaque projet est unique, nous l'adaptons à votre réalité de terrain.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TÉMOIGNAGES ===================== -->
+  <section class="testimonials">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>Ce qu'en disent nos partenaires associatifs</h2>
+        <p>Des structures sport-santé qui nous ont fait confiance pour leurs dossiers.</p>
+      </div>
+      <div class="test-grid">
+        <div class="test-card reveal">
+          <div class="test-stars" aria-hidden="true">★★★★★</div>
+          <blockquote>Le dossier ARS pour notre Maison Sport Santé a été accepté du premier coup. On n'aurait jamais pu structurer un diagnostic territorial aussi solide seuls.</blockquote>
+          <div class="test-author">
+            <div class="test-avatar">MS</div>
+            <div><div class="name">Maison Sport Santé Vallée</div><div class="role">Camille R., directrice</div></div>
+          </div>
+        </div>
+        <div class="test-card reveal">
+          <div class="test-stars" aria-hidden="true">★★★★★</div>
+          <blockquote>Process clair, équipe réactive, et surtout une vraie compréhension de nos contraintes ETP. On a gagné un temps précieux sur le montage budgétaire.</blockquote>
+          <div class="test-author">
+            <div class="test-avatar">AP</div>
+            <div><div class="name">Association Parcours Santé 78</div><div class="role">Karim B., président</div></div>
+          </div>
+        </div>
+        <div class="test-card reveal">
+          <div class="test-stars" aria-hidden="true">★★★★★</div>
+          <blockquote>Ils ont su orienter notre projet APA vers le bon bailleur dès l'audit initial. Sans cet accompagnement, on serait passés à côté de la DRJSCS.</blockquote>
+          <div class="test-author">
+            <div class="test-avatar">RA</div>
+            <div><div class="name">Réseau Activité Adaptée Occitanie</div><div class="role">Sophie L., coordinatrice</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FAQ ===================== -->
+  <section class="faq">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>Questions fréquentes</h2>
+        <p>Tout ce qu'il faut savoir avant de démarrer un dossier avec nous.</p>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item reveal">
+          <button class="faq-q" aria-expanded="false">
+            Combien de temps prend le montage d'un dossier ?
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner">Entre 15 et 30 jours selon la complexité du projet et le nombre de bailleurs ciblés.</div></div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-q" aria-expanded="false">
+            Que se passe-t-il si la subvention est refusée ?
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner">Vous ne payez que les frais fixes de montage : aucun success fee n'est dû si le bailleur refuse le dossier.</div></div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-q" aria-expanded="false">
+            Travaillez-vous avec toutes les associations ?
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner">Oui, mais nous sommes spécialisés dans le secteur sport-santé, médical et parcours de soins, où notre expertise apporte le plus de valeur.</div></div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-q" aria-expanded="false">
+            Pouvez-vous garantir l'obtention de la subvention ?
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner">Non, nous sommes tenus à une obligation de moyens et non de résultat — comme tout prestataire sérieux dans ce domaine.</div></div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-q" aria-expanded="false">
+            Comment sont protégées mes données ?
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner">Conformité RGPD, accord de confidentialité signé et hébergement sécurisé pour l'ensemble de vos documents.</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CTA FINAL ===================== -->
+  <section class="final-cta" id="contact">
+    <div class="wrap fc-grid">
+      <div class="reveal">
+        <h2>Prêt à sécuriser vos financements ?</h2>
+        <p>Obtenez un audit gratuit de votre projet en 30 minutes, sans engagement.</p>
+      </div>
+      <form class="fc-form reveal" id="contactForm" novalidate>
+        <div class="row">
+          <div class="field">
+            <label for="fname">Nom</label>
+            <input type="text" id="fname" name="fname" required autocomplete="name">
+          </div>
+          <div class="field">
+            <label for="ftel">Téléphone</label>
+            <input type="tel" id="ftel" name="ftel" required autocomplete="tel">
+          </div>
+        </div>
+        <div class="row">
+          <div class="field full">
+            <label for="femail">Email</label>
+            <input type="email" id="femail" name="femail" required autocomplete="email">
+          </div>
+        </div>
+        <div class="row">
+          <div class="field full">
+            <label for="ftype">Type de projet</label>
+            <select id="ftype" name="ftype" required>
+              <option value="" disabled selected>Sélectionnez une option</option>
+              <option value="petit">Petit projet (&lt; 10 000€)</option>
+              <option value="moyen">Projet moyen (10 000€ – 50 000€)</option>
+              <option value="gros">Gros projet (&gt; 50 000€)</option>
+              <option value="autre">Je ne sais pas encore</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary">Réserver mon audit gratuit</button>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a href="#" class="logo">
+          <span class="logo-mark">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>
+          </span>
+          SubventionPro
+        </a>
+        <p>Montage de dossiers de subventions pour les associations sport-santé, médical et parcours de soins.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#tarifs">Tarifs</a></li>
+          <li><a href="#processus">Processus</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Légal</h4>
+        <ul>
+          <li><a href="#">Mentions légales</a></li>
+          <li><a href="#">CGV</a></li>
+          <li><a href="#">Politique de confidentialité</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:contact@subventionpro.fr">contact@subventionpro.fr</a></li>
+          <li><a href="tel:+33100000000">01 00 00 00 00</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 SubventionPro. Tous droits réservés.</span>
+      <div class="socials">
+        <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+        <a href="#" aria-label="Twitter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ===== Menu mobile =====
+const navToggle = document.getElementById('navToggle');
+const navLinks = document.getElementById('navLinks');
+navToggle.addEventListener('click', () => {
+  const isOpen = navLinks.classList.toggle('open');
+  navToggle.setAttribute('aria-expanded', isOpen);
+});
+navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+  navLinks.classList.remove('open');
+  navToggle.setAttribute('aria-expanded', 'false');
+}));
+
+// ===== Reveal on scroll =====
+const revealEls = document.querySelectorAll('.reveal');
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => io.observe(el));
+} else {
+  revealEls.forEach(el => el.classList.add('is-visible'));
+}
+
+// ===== Cascade des checks dans le hero (au chargement) =====
+window.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.doc-check').forEach((el, i) => {
+    setTimeout(() => el.classList.add('checked'), 400 + i * 320);
+  });
+});
+
+// ===== FAQ accordion =====
+document.querySelectorAll('.faq-item').forEach(item => {
+  const btn = item.querySelector('.faq-q');
+  btn.addEventListener('click', () => {
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(other => {
+      if (other !== item) {
+        other.classList.remove('open');
+        other.querySelector('.faq-q').setAttribute('aria-expanded', 'false');
+      }
+    });
+    item.classList.toggle('open', !isOpen);
+    btn.setAttribute('aria-expanded', String(!isOpen));
+  });
+});
+
+// ===== Formulaire de contact (stylisé, feedback simple) =====
+const form = document.getElementById('contactForm');
+form.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const btn = form.querySelector('button[type="submit"]');
+  const original = btn.textContent;
+  btn.textContent = 'Demande envoyée ✓';
+  btn.style.background = '#0D9B6C';
+  setTimeout(() => {
+    btn.textContent = original;
+    btn.style.background = '';
+    form.reset();
+  }, 2600);
+});
+</script>
+
+</body>
+</html>
